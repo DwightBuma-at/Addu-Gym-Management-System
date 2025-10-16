@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ADDU Fitness Center Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ateneo-blue: #003366;
+            --ateneo-light-blue: #0066cc;
+            --ateneo-gold: #ffd700;
+            --ateneo-white: #ffffff;
+            --sidebar-width: 250px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background: var(--ateneo-white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-placeholder i {
+            font-size: 1.2rem;
+            color: var(--ateneo-blue);
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .staff-info {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .staff-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .staff-role {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--ateneo-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--ateneo-white);
+            border-left-color: var(--ateneo-gold);
+        }
+
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-left-color: var(--ateneo-gold);
+        }
+
+        .menu-item i {
+            width: 20px;
+            margin-right: 10px;
+        }
+
+        .sidebar-logout {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-sidebar-logout {
+            width: 100%;
+            background: rgba(220, 53, 69, 0.9);
+            color: var(--ateneo-white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-sidebar-logout:hover {
+            background: rgba(200, 35, 51, 1);
+            color: var(--ateneo-white);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .top-navbar {
+            background: var(--ateneo-white);
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--ateneo-blue);
+            margin: 0;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-logout {
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: var(--ateneo-light-blue);
+            color: var(--ateneo-white);
+        }
+
+        .content-area {
+            padding: 30px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-card {
+            background: var(--ateneo-white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--ateneo-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--ateneo-white);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--ateneo-blue);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ateneo-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-change {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .stat-change.positive {
+            color: #28a745;
+        }
+
+        .stat-change.negative {
+            color: #dc3545;
+        }
+
+        /* Check-in Form */
+        .checkin-form {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--ateneo-blue);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--ateneo-blue);
+            outline: 0;
+            box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.25);
+        }
+
+        .btn-primary {
+            background: var(--ateneo-blue);
+            border: none;
+            color: var(--ateneo-white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--ateneo-light-blue);
+        }
+
+        /* Mobile Responsive */
+        .sidebar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--ateneo-blue);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: block;
+            }
+
+            .content-area {
+                padding: 20px 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Success/Error Messages */
+        .alert {
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .member-details {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .member-details strong {
+            display: inline-block;
+            width: 120px;
+        }
+
+
+        /* Search Input Container */
+        .search-input-container {
+            position: relative;
+        }
+
+        .search-input-container .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ateneo-blue);
+            cursor: pointer;
+        }
+
+        /* Member Result Card */
+        .member-result-card {
+            margin-top: 25px;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .member-result-card.active {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .member-result-card.expired {
+            background: linear-gradient(135deg, #dc3545, #e74c3c);
+            color: white;
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .member-result-card.active .member-avatar {
+            color: #28a745;
+        }
+
+        .member-result-card.expired .member-avatar {
+            color: #dc3545;
+        }
+
+        .member-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-details {
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .member-id, .member-plan, .member-expiry {
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .member-status {
+            margin-bottom: 20px;
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .member-result-card.active .status-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .member-result-card.expired .status-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .member-action {
+            margin-bottom: 20px;
+        }
+
+        .checkin-btn {
+            background: white;
+            color: #28a745;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .checkin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-warning {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+        }
+
+        .member-warning i {
+            font-size: 2rem;
+            color: #ffc107;
+        }
+
+        .warning-text {
+            flex: 1;
+        }
+
+        .warning-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .warning-message {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-placeholder">
+                <i class="fas fa-university"></i>
+            </div>
+            <div>
+                <h3 class="sidebar-title">ADDU Fitness</h3>
+                <p class="sidebar-subtitle">Management System</p>
+            </div>
+        </div>
+
+        <div class="staff-info">
+            <div class="staff-name" id="staffName">Loading...</div>
+            <div class="staff-role" id="staffRole">Staff Member</div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="members.html" class="menu-item">
+                <i class="fas fa-users"></i>
+                Members
+            </a>
+            <a href="history.html" class="menu-item">
+                <i class="fas fa-history"></i>
+                History
+            </a>
+        </nav>
+
+        <div class="sidebar-logout">
+            <button class="btn-sidebar-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <div class="top-navbar">
+            <div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="user-actions">
+                <span id="currentTime" style="margin-right: 15px;"></span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Alerts -->
+            <div class="alert alert-success" id="successAlert">
+                <i class="fas fa-check-circle"></i>
+                <span id="successMessage"></span>
+                <div id="successDetails"></div>
+            </div>
+            <div class="alert alert-danger" id="errorAlert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorMessage"></span>
+            </div>
+            <div class="alert alert-warning" id="warningAlert">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="warningMessage"></span>
+                <div id="warningDetails"></div>
+            </div>
+            <div class="alert alert-info" id="infoAlert">
+                <i class="fas fa-info-circle"></i>
+                <span id="infoMessage"></span>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMembers">0</div>
+                    <div class="stat-label">Total Members</div>
+                    <div class="stat-change positive" id="totalMembersChange">Loading...</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeToday">0</div>
+                    <div class="stat-label">Check-In Today</div>
+                    <div class="stat-change positive" id="activeTodayChange">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Member Check-in -->
+            <div class="dashboard-card">
+                <h3 class="card-title">
+                    <i class="fas fa-user-check"></i>
+                    Member Check-in
+                </h3>
+                <div class="checkin-form">
+                    <div class="form-group">
+                        <label class="form-label">Member ID or Name</label>
+                        <div class="search-input-container">
+                            <input type="text" class="form-control" id="memberSearch" placeholder="Enter member ID, name, or school ID">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="checkInMember()">
+                        <i class="fas fa-search"></i> Search Member
+                    </button>
+                </div>
+            </div>
+
+            <!-- Check-in Tables -->
+            <div class="row mt-4">
+                <!-- Today's Check-ins -->
+                <div class="col-lg-6">
+                    <div class="dashboard-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-calendar-day"></i>
+                            Today's Check-ins
+                        </h3>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Time</th>
+                                        <th>Entered by</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="todayCheckinsTable">
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted">No check-ins today</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Check-in Status Modal (Active) -->
+    <div class="modal fade" id="checkinActiveModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Member Status: Active
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <div class="mb-4">
+                        <div class="avatar-large bg-success text-white mx-auto mb-3" style="width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold;">
+                            <span id="modalActiveInitials">JD</span>
+                        </div>
+                        <h4 class="fw-bold" id="modalActiveName">John Doe</h4>
+                        <p class="text-muted mb-0" id="modalActiveId">Member ID: #M001</p>
+                        <p class="text-muted" id="modalActiveSchoolId">School ID: 2021-0001</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="badge bg-success px-4 py-2 fs-6">ACTIVE MEMBERSHIP</span>
+                    </div>
+                    <div class="text-start mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Membership Plan:</strong>
+                            <span id="modalActivePlan">1 Year</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Expiry Date:</strong>
+                            <span id="modalActiveExpiry">Jan 15, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-success btn-lg px-5" onclick="processCheckIn()">
+                        <i class="fas fa-check me-2"></i>
+                        CHECK IN NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Check-in Status Modal (Expired) -->
+    <div class="modal fade" id="checkinExpiredModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Member Status: Expired
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <div class="mb-4">
+                        <div class="avatar-large bg-danger text-white mx-auto mb-3" style="width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold;">
+                            <span id="modalExpiredInitials">JD</span>
+                        </div>
+                        <h4 class="fw-bold" id="modalExpiredName">John Doe</h4>
+                        <p class="text-muted mb-0" id="modalExpiredId">Member ID: #M001</p>
+                        <p class="text-muted" id="modalExpiredSchoolId">School ID: 2021-0001</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="badge bg-danger px-4 py-2 fs-6">EXPIRED MEMBERSHIP</span>
+                    </div>
+                    <div class="text-start mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Membership Plan:</strong>
+                            <span id="modalExpiredPlan">1 Year</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Expired On:</strong>
+                            <span id="modalExpiredDate" class="text-danger">Jan 15, 2025</span>
+                        </div>
+                    </div>
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Membership Expired!</strong><br>
+                        Please renew membership at the front desk before checking in.
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Close
+                    </button>
+                    <button type="button" class="btn btn-warning" onclick="renewMemberFromDashboard()">
+                        <i class="fas fa-sync-alt me-2"></i>
+                        Renew Membership
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Not Found Modal -->
+    <div class="modal fade" id="memberNotFoundModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-slash me-2"></i>
+                        Member Not Found
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <i class="fas fa-search fa-3x text-warning mb-3"></i>
+                    <h5>Member Not Found</h5>
+                    <p class="text-muted">The member you're searching for doesn't exist in the system.</p>
+                    <p class="text-muted">Please check the Member ID, name, or school ID and try again.</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Success
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="text-success mb-3" id="successModalTitle">Operation Successful</h4>
+                    <p class="text-muted mb-0" id="successModalMessage">The operation has been completed successfully.</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                        <i class="fas fa-check me-2"></i>
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Error
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="fas fa-exclamation-circle text-danger" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="text-danger mb-3" id="errorModalTitle">Error</h4>
+                    <p class="text-muted mb-0" id="errorModalMessage">An error occurred. Please try again.</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">
+                        <i class="fas fa-question-circle me-2"></i>
+                        Confirmation
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="fas fa-question-circle text-warning" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="text-warning mb-3">Confirm Action</h4>
+                    <p class="text-muted mb-0" id="confirmModalMessage">Are you sure you want to proceed?</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-warning" id="confirmModalYes">
+                        <i class="fas fa-check me-2"></i>
+                        Yes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Check if user is logged in
+        function checkAuth() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const user = JSON.parse(loggedInUser);
+            document.getElementById('staffName').textContent = user.name || user.id;
+            document.getElementById('staffRole').textContent = user.role;
+        }
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+            document.getElementById('currentTime').textContent = timeString;
+        }
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        });
+
+        // Load dashboard data
+        function loadDashboardData() {
+            // Get real data from localStorage
+            const members = getMembers();
+            const checkins = getCheckIns();
+            const today = new Date().toLocaleDateString('en-US');
+            
+            // Calculate total members
+            const totalMembers = members.length;
+            
+            // Calculate today's check-ins
+            const todayCheckins = checkins.filter(c => c.date === today);
+            const activeToday = todayCheckins.length;
+            
+            // Calculate changes
+            const membersThisMonth = calculateMembersThisMonth(members);
+            const yesterdayCheckins = calculateYesterdayCheckins(checkins);
+            
+            // Update the dashboard cards
+            document.getElementById('totalMembers').textContent = totalMembers;
+            document.getElementById('activeToday').textContent = activeToday;
+            
+            // Update change indicators
+            document.getElementById('totalMembersChange').textContent = `+${membersThisMonth} this month`;
+            document.getElementById('activeTodayChange').textContent = activeToday > yesterdayCheckins ? 
+                `+${activeToday - yesterdayCheckins} from yesterday` : 
+                yesterdayCheckins > activeToday ? 
+                `${activeToday - yesterdayCheckins} from yesterday` : 
+                'Same as yesterday';
+        }
+
+
+        // Calculate members who joined this month
+        function calculateMembersThisMonth(members) {
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            
+            return members.filter(member => {
+                const joinDate = new Date(member.joinDate);
+                return joinDate.getMonth() === currentMonth && joinDate.getFullYear() === currentYear;
+            }).length;
+        }
+
+        // Calculate yesterday's check-ins
+        function calculateYesterdayCheckins(checkins) {
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayString = yesterday.toLocaleDateString('en-US');
+            
+            return checkins.filter(c => c.date === yesterdayString).length;
+        }
+
+
+        // Get members from localStorage (shared with members.html)
+        function getMembers() {
+            const membersData = localStorage.getItem('gymMembers');
+            if (membersData) {
+                return JSON.parse(membersData);
+            }
+            // Return default sample members if not found
+            return [
+                {
+                    id: 'M001',
+                    firstName: 'John',
+                    lastName: 'Doe',
+                    email: 'john.doe@addu.edu.ph',
+                    schoolId: '2021-0001',
+                    course: 'BS Computer Science',
+                    membership: 'premium',
+                    status: 'active',
+                    joinDate: '2024-01-15',
+                    expiryDate: '2025-01-15',
+                    gender: 'male',
+                    emergencyContact: 'Jane Doe',
+                    emergencyRelationship: 'Mother',
+                    emergencyPhone: '+63 912 345 6790'
+                },
+                {
+                    id: 'M002',
+                    firstName: 'Jane',
+                    lastName: 'Smith',
+                    email: 'jane.smith@addu.edu.ph',
+                    schoolId: '2021-0002',
+                    course: 'BS Business Administration',
+                    membership: 'basic',
+                    status: 'active',
+                    joinDate: '2024-02-10',
+                    expiryDate: '2025-02-10',
+                    gender: 'female',
+                    emergencyContact: 'John Smith',
+                    emergencyRelationship: 'Father',
+                    emergencyPhone: '+63 912 345 6787'
+                },
+                {
+                    id: 'M003',
+                    firstName: 'Mike',
+                    lastName: 'Johnson',
+                    email: 'mike.johnson@addu.edu.ph',
+                    schoolId: '2021-0003',
+                    course: 'BS Nursing',
+                    membership: 'vip',
+                    status: 'expired',
+                    joinDate: '2023-12-01',
+                    expiryDate: '2024-03-01',
+                    gender: 'male',
+                    emergencyContact: 'Sarah Johnson',
+                    emergencyRelationship: 'Spouse',
+                    emergencyPhone: '+63 912 345 6786'
+                }
+            ];
+        }
+
+        // Store current member for check-in
+        let currentMemberForCheckIn = null;
+
+        // Show success modal
+        function showSuccessModal(title, message) {
+            document.getElementById('successModalTitle').textContent = title;
+            document.getElementById('successModalMessage').textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById('successModal'));
+            modal.show();
+        }
+
+        // Show error modal
+        function showErrorModal(title, message) {
+            document.getElementById('errorModalTitle').textContent = title;
+            document.getElementById('errorModalMessage').textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById('errorModal'));
+            modal.show();
+        }
+
+        // Show confirmation modal
+        function showConfirmModal(message, onConfirm) {
+            document.getElementById('confirmModalMessage').textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            
+            // Remove any existing event listeners
+            const confirmBtn = document.getElementById('confirmModalYes');
+            const newConfirmBtn = confirmBtn.cloneNode(true);
+            confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+            
+            // Add new event listener
+            newConfirmBtn.addEventListener('click', function() {
+                modal.hide();
+                if (onConfirm) onConfirm();
+            });
+            
+            modal.show();
+        }
+
+        // Member check-in function
+        function checkInMember() {
+            const memberSearch = document.getElementById('memberSearch').value.trim();
+            
+            if (!memberSearch) {
+                return;
+            }
+            
+            // Get all members
+            const members = getMembers();
+            
+            // Search for member by ID, name, or school ID (case-insensitive and partial match)
+            const searchTerm = memberSearch.toLowerCase();
+            const member = members.find(m => 
+                m.id.toLowerCase() === searchTerm ||
+                m.schoolId.toLowerCase() === searchTerm ||
+                `${m.firstName} ${m.lastName}`.toLowerCase() === searchTerm ||
+                m.firstName.toLowerCase() === searchTerm ||
+                m.lastName.toLowerCase() === searchTerm ||
+                `${m.firstName} ${m.lastName}`.toLowerCase().includes(searchTerm) ||
+                m.firstName.toLowerCase().includes(searchTerm) ||
+                m.lastName.toLowerCase().includes(searchTerm) ||
+                m.id.toLowerCase().includes(searchTerm) ||
+                m.schoolId.toLowerCase().includes(searchTerm)
+            );
+            
+            if (!member) {
+                // Member not found - show not found modal
+                const notFoundModal = new bootstrap.Modal(document.getElementById('memberNotFoundModal'));
+                notFoundModal.show();
+                return;
+            }
+            
+            // Store current member
+            currentMemberForCheckIn = member;
+            
+            // Check expiry date
+            const today = new Date();
+            const expiryDate = new Date(member.expiryDate);
+            const isExpired = expiryDate < today;
+            
+            // Show appropriate modal
+            if (isExpired || member.status === 'expired') {
+                showExpiredModal(member);
+            } else {
+                showActiveModal(member);
+            }
+        }
+
+        // Show active member modal
+        function showActiveModal(member) {
+            const initials = `${member.firstName.charAt(0)}${member.lastName.charAt(0)}`;
+            
+            document.getElementById('modalActiveInitials').textContent = initials;
+            document.getElementById('modalActiveName').textContent = `${member.firstName} ${member.lastName}`;
+            document.getElementById('modalActiveId').textContent = `Member ID: #${member.id}`;
+            document.getElementById('modalActiveSchoolId').textContent = `School ID: ${member.schoolId}`;
+            document.getElementById('modalActivePlan').textContent = formatMembershipPlan(member.membership);
+            document.getElementById('modalActiveExpiry').textContent = formatDate(member.expiryDate);
+            
+            const activeModal = new bootstrap.Modal(document.getElementById('checkinActiveModal'));
+            activeModal.show();
+        }
+
+        // Show expired member modal
+        function showExpiredModal(member) {
+            const initials = `${member.firstName.charAt(0)}${member.lastName.charAt(0)}`;
+            
+            document.getElementById('modalExpiredInitials').textContent = initials;
+            document.getElementById('modalExpiredName').textContent = `${member.firstName} ${member.lastName}`;
+            document.getElementById('modalExpiredId').textContent = `Member ID: #${member.id}`;
+            document.getElementById('modalExpiredSchoolId').textContent = `School ID: ${member.schoolId}`;
+            document.getElementById('modalExpiredPlan').textContent = formatMembershipPlan(member.membership);
+            document.getElementById('modalExpiredDate').textContent = formatDate(member.expiryDate);
+            
+            const expiredModal = new bootstrap.Modal(document.getElementById('checkinExpiredModal'));
+            expiredModal.show();
+        }
+
+        // Format membership plan
+        function formatMembershipPlan(plan) {
+            const plans = {
+                '1-month': '1 Month - ₱1,000',
+                '3-months': '3 Months - ₱2,500',
+                '6-months': '6 Months - ₱4,800',
+                '1-year': '1 Year - ₱10,000'
+            };
+            return plans[plan] || plan;
+        }
+
+        // Show member result card
+        function showMemberResultCard(member) {
+            const card = document.getElementById('memberResultCard');
+            const initials = `${member.firstName.charAt(0)}${member.lastName.charAt(0)}`;
+            
+            // Check expiry date
+            const today = new Date();
+            const expiryDate = new Date(member.expiryDate);
+            const isExpired = expiryDate < today;
+            
+            // Set card class and content based on status
+            if (isExpired || member.status === 'expired') {
+                // Expired member - RED card
+                card.className = 'member-result-card expired';
+                document.getElementById('memberInitials').textContent = initials;
+                document.getElementById('memberName').textContent = `${member.firstName} ${member.lastName}`;
+                document.getElementById('memberId').textContent = `Member ID: #${member.id}`;
+                document.getElementById('memberPlan').textContent = `Plan: ${member.membership.charAt(0).toUpperCase() + member.membership.slice(1)}`;
+                document.getElementById('memberExpiry').textContent = `Expiry: ${formatDate(member.expiryDate)}`;
+                document.getElementById('memberStatus').innerHTML = '<div class="status-badge">EXPIRED</div>';
+                document.getElementById('memberAction').innerHTML = '';
+                document.getElementById('memberWarning').style.display = 'flex';
+            } else if (member.status === 'active') {
+                // Active member - GREEN card
+                card.className = 'member-result-card active';
+                document.getElementById('memberInitials').textContent = initials;
+                document.getElementById('memberName').textContent = `${member.firstName} ${member.lastName}`;
+                document.getElementById('memberId').textContent = `Member ID: #${member.id}`;
+                document.getElementById('memberPlan').textContent = `Plan: ${member.membership.charAt(0).toUpperCase() + member.membership.slice(1)}`;
+                document.getElementById('memberExpiry').textContent = `Expiry: ${formatDate(member.expiryDate)}`;
+                document.getElementById('memberStatus').innerHTML = '<div class="status-badge">ACTIVE</div>';
+                document.getElementById('memberAction').innerHTML = `
+                    <button class="checkin-btn" onclick="processCheckIn('${member.id}')">
+                        <i class="fas fa-check"></i>
+                        CHECK IN NOW
+                    </button>
+                `;
+                document.getElementById('memberWarning').style.display = 'none';
+            } else {
+                // Other status - hide card
+                hideMemberResultCard();
+                return;
+            }
+            
+            // Show the card
+            card.style.display = 'flex';
+        }
+
+        // Hide member result card
+        function hideMemberResultCard() {
+            document.getElementById('memberResultCard').style.display = 'none';
+        }
+
+        // Process check-in
+        function processCheckIn() {
+            if (!currentMemberForCheckIn) return;
+            
+            const member = currentMemberForCheckIn;
+            const now = new Date();
+            
+            // Get current user info
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            const checkedInBy = loggedInUser ? loggedInUser.name : 'Administrator';
+            
+            // Create check-in record
+            const checkin = {
+                memberId: member.id,
+                memberName: `${member.firstName} ${member.lastName}`,
+                checkedInBy: checkedInBy,
+                timestamp: now.toISOString(),
+                date: now.toLocaleDateString('en-US'),
+                time: now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
+            };
+            
+            // Save to localStorage
+            saveCheckIn(checkin);
+            
+            // Close modal
+            const activeModal = bootstrap.Modal.getInstance(document.getElementById('checkinActiveModal'));
+            if (activeModal) activeModal.hide();
+            
+            // Clear search
+            document.getElementById('memberSearch').value = '';
+            currentMemberForCheckIn = null;
+            
+            // Reload tables and dashboard data
+            loadTodayCheckins();
+            loadDashboardData(); // Refresh dashboard statistics
+            
+            // Show success message
+            showSuccessModal('Check-in Successful!', `${member.firstName} ${member.lastName} has been checked in at ${checkin.time}`);
+        }
+
+        // Save check-in to localStorage
+        function saveCheckIn(checkin) {
+            let checkins = getCheckIns();
+            checkins.push(checkin);
+            localStorage.setItem('gymCheckins', JSON.stringify(checkins));
+        }
+
+        // Get check-ins from localStorage
+        function getCheckIns() {
+            const checkinsData = localStorage.getItem('gymCheckins');
+            return checkinsData ? JSON.parse(checkinsData) : [];
+        }
+
+        // Load today's check-ins
+        function loadTodayCheckins() {
+            const checkins = getCheckIns();
+            const today = new Date().toLocaleDateString('en-US');
+            const todayCheckins = checkins.filter(c => c.date === today);
+            
+            const tbody = document.getElementById('todayCheckinsTable');
+            tbody.innerHTML = '';
+            
+            if (todayCheckins.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">No check-ins today</td></tr>';
+            } else {
+                // Reverse to show newest first
+                todayCheckins.reverse().forEach(checkin => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${checkin.memberName}</td>
+                        <td>${checkin.time}</td>
+                        <td>${checkin.checkedInBy || 'Administrator'}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+        }
+
+
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Renew member from dashboard
+        function renewMemberFromDashboard() {
+            if (!currentMemberForCheckIn) {
+                showErrorModal('No Member Selected', 'No member selected for renewal.');
+                return;
+            }
+
+            const member = currentMemberForCheckIn;
+            
+            // Close the expired modal
+            const expiredModal = bootstrap.Modal.getInstance(document.getElementById('checkinExpiredModal'));
+            expiredModal.hide();
+
+            // Store the member ID for renewal in members page
+            localStorage.setItem('memberToRenew', member.id);
+
+            // Navigate to members page
+            window.location.href = 'members.html';
+        }
+
+
+        // Show alert messages
+        function showAlert(type, message, details = '') {
+            console.log('showAlert called with:', type, message); // Debug log
+            let alertId, messageId, detailsId;
+            
+            if (type === 'success') {
+                alertId = 'successAlert';
+                messageId = 'successMessage';
+                detailsId = 'successDetails';
+            } else if (type === 'error') {
+                alertId = 'errorAlert';
+                messageId = 'errorMessage';
+                detailsId = null;
+            } else if (type === 'warning') {
+                alertId = 'warningAlert';
+                messageId = 'warningMessage';
+                detailsId = 'warningDetails';
+            } else if (type === 'info') {
+                alertId = 'infoAlert';
+                messageId = 'infoMessage';
+                detailsId = null;
+            }
+            
+            console.log('Alert elements:', alertId, messageId); // Debug log
+            
+            const messageElement = document.getElementById(messageId);
+            const alertElement = document.getElementById(alertId);
+            
+            if (!messageElement) {
+                console.error('Message element not found:', messageId);
+                return;
+            }
+            if (!alertElement) {
+                console.error('Alert element not found:', alertId);
+                return;
+            }
+            
+            messageElement.innerHTML = message;
+            if (detailsId && details) {
+                const detailsElement = document.getElementById(detailsId);
+                if (detailsElement) {
+                    detailsElement.innerHTML = details;
+                }
+            } else if (detailsId) {
+                const detailsElement = document.getElementById(detailsId);
+                if (detailsElement) {
+                    detailsElement.innerHTML = '';
+                }
+            }
+            alertElement.classList.add('show');
+            console.log('Alert shown:', alertId); // Debug log
+            
+            setTimeout(() => {
+                alertElement.classList.remove('show');
+            }, 10000);
+        }
+
+        // Logout function
+        function logout() {
+            showConfirmModal('Are you sure you want to logout?', function() {
+                localStorage.removeItem('loggedInUser');
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            updateTime();
+            loadDashboardData();
+            loadTodayCheckins();
+            
+            // Update time every minute
+            setInterval(updateTime, 60000);
+            
+            // Auto-refresh dashboard data every 5 minutes
+            setInterval(loadDashboardData, 300000);
+        });
+    </script>
+</body>
+</html>

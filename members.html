@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - ADDU Fitness Center Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ateneo-blue: #003366;
+            --ateneo-light-blue: #0066cc;
+            --ateneo-gold: #ffd700;
+            --ateneo-white: #ffffff;
+            --sidebar-width: 250px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background: var(--ateneo-white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-placeholder i {
+            font-size: 1.2rem;
+            color: var(--ateneo-blue);
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .staff-info {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .staff-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .staff-role {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 20px;
+            color: var(--ateneo-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--ateneo-white);
+            border-left-color: var(--ateneo-gold);
+        }
+
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-left-color: var(--ateneo-gold);
+        }
+
+        .menu-item i {
+            width: 20px;
+            margin-right: 10px;
+        }
+
+        .sidebar-logout {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-sidebar-logout {
+            width: 100%;
+            background: rgba(220, 53, 69, 0.9);
+            color: var(--ateneo-white);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-sidebar-logout:hover {
+            background: rgba(200, 35, 51, 1);
+            color: var(--ateneo-white);
+        }
+
+        /* Members Management Styles */
+        .members-header {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content h2 {
+            color: var(--ateneo-blue);
+            margin: 0 0 5px 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .page-subtitle {
+            color: #6c757d;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-renew {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-renew:hover {
+            background: #218838;
+            color: white;
+        }
+
+        .btn-register {
+            background: var(--ateneo-blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-register:hover {
+            background: var(--ateneo-light-blue);
+            color: white;
+        }
+
+        /* Members Table Styles */
+        .members-table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .members-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .members-table th {
+            background: var(--ateneo-blue);
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .members-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: middle;
+        }
+
+        .members-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .member-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--ateneo-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-expired {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .membership-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #007bff;
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-edit {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0056b3;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .btn-view {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #1e7e34;
+        }
+
+        /* Tab Navigation Styles */
+        .tab-navigation {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 1px solid #dee2e6;
+            background: white;
+            color: #495057;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: var(--ateneo-blue);
+            color: white;
+            border-color: var(--ateneo-blue);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f8f9fa;
+            border-color: var(--ateneo-blue);
+        }
+
+        /* Search Container Styles */
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 500px;
+        }
+
+        .search-box .form-control {
+            padding: 12px 45px 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box .form-control:focus {
+            border-color: var(--ateneo-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ateneo-blue);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Pagination Styles */
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px 0;
+        }
+
+        .pagination-info {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pagination-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #dee2e6;
+            background: white;
+            color: #495057;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--ateneo-blue);
+            color: white;
+            border-color: var(--ateneo-blue);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-numbers {
+            display: flex;
+            gap: 5px;
+        }
+
+        .page-number {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #dee2e6;
+            background: white;
+            color: #495057;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .page-number:hover {
+            background: #f8f9fa;
+            border-color: var(--ateneo-blue);
+        }
+
+        .page-number.active {
+            background: var(--ateneo-blue);
+            color: white;
+            border-color: var(--ateneo-blue);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .top-navbar {
+            background: var(--ateneo-white);
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--ateneo-blue);
+            margin: 0;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-logout {
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: var(--ateneo-light-blue);
+            color: var(--ateneo-white);
+        }
+
+        .content-area {
+            padding: 30px;
+        }
+
+        /* Members Table */
+        .members-card {
+            background: var(--ateneo-white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--ateneo-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ateneo-white);
+            font-size: 1.2rem;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--ateneo-blue);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin: 5px 0 0 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-register {
+            background: #dc3545;
+            color: var(--ateneo-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-register:hover {
+            background: #c82333;
+            color: var(--ateneo-white);
+        }
+
+        .btn-renew {
+            background: #28a745;
+            color: var(--ateneo-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-renew:hover {
+            background: #218838;
+            color: var(--ateneo-white);
+        }
+
+        /* Tab Navigation Container */
+        .tab-navigation-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #f8f9fa;
+            color: #495057;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        /* Sort Filter */
+        .sort-filter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .sort-dropdown {
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            background: white;
+            color: #495057;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .sort-dropdown:focus {
+            outline: none;
+            border-color: var(--ateneo-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .sort-dropdown:hover {
+            border-color: var(--ateneo-blue);
+        }
+
+        /* Search Container */
+        .search-container {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ateneo-blue);
+            cursor: pointer;
+        }
+
+        .form-control {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--ateneo-blue);
+            outline: 0;
+            box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.25);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .members-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .members-table th,
+        .members-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .members-table th {
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .member-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .member-photo-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin: 0 auto;
+        }
+
+        .members-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-expired {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .plan-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #007bff;
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-edit {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0056b3;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .btn-view {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #1e7e34;
+        }
+
+        /* Modal */
+        .modal-content {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: var(--ateneo-blue);
+            color: var(--ateneo-white);
+            border-radius: 10px 10px 0 0;
+            border: none;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--ateneo-blue);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .btn-primary {
+            background: var(--ateneo-blue);
+            border: none;
+            color: var(--ateneo-white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--ateneo-light-blue);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            color: var(--ateneo-white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        /* Mobile Responsive */
+        .sidebar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--ateneo-blue);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: block;
+            }
+
+            .content-area {
+                padding: 20px 15px;
+            }
+
+            .search-filter-bar {
+                flex-direction: column;
+            }
+
+            .search-box,
+            .filter-select {
+                min-width: auto;
+            }
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-placeholder">
+                <i class="fas fa-university"></i>
+            </div>
+            <div>
+                <h3 class="sidebar-title">ADDU Fitness</h3>
+                <p class="sidebar-subtitle">Management System</p>
+            </div>
+        </div>
+
+        <div class="staff-info">
+            <div class="staff-name" id="staffName">Loading...</div>
+            <div class="staff-role" id="staffRole">Staff Member</div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="members.html" class="menu-item active">
+                <i class="fas fa-users"></i>
+                Members
+            </a>
+            <a href="history.html" class="menu-item">
+                <i class="fas fa-history"></i>
+                History
+            </a>
+        </nav>
+
+        <div class="sidebar-logout">
+            <button class="btn-sidebar-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <div class="top-navbar">
+            <div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Members Management</h1>
+            </div>
+            <div class="user-actions">
+                <span id="currentTime" style="margin-right: 15px;"></span>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Members Management Header -->
+            <div class="members-header">
+                <div class="header-content">
+                    <h2 class="page-title">Members Management</h2>
+                    <p class="page-subtitle">Manage all gym members and their information</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-renew" onclick="showRenewModal()">
+                        <i class="fas fa-sync-alt"></i>
+                        Renew a Member
+                    </button>
+                    <button class="btn-register" onclick="showRegisterModal()">
+                        <i class="fas fa-user-plus"></i>
+                        Register New Member
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation and Sort Filter -->
+            <div class="tab-navigation-container">
+                <div class="tab-navigation">
+                    <button class="tab-btn active" onclick="filterByTab('all')" id="tabAll">All Members</button>
+                    <button class="tab-btn" onclick="filterByTab('active')" id="tabActive">Active</button>
+                    <button class="tab-btn" onclick="filterByTab('expired')" id="tabExpired">Expired</button>
+                </div>
+                
+                <div class="sort-filter">
+                    <label for="sortSelect" class="sort-label">Sort by:</label>
+                    <select id="sortSelect" class="sort-dropdown" onchange="applySorting()">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="date-newest">Registered (Newest to Oldest)</option>
+                        <option value="date-oldest">Registered (Oldest to Newest)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search members by name, ID, or contact...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+
+            <!-- Members Table -->
+            <div class="members-table-container">
+                <table class="members-table" id="membersTable">
+                    <thead>
+                        <tr>
+                            <th>PHOTO</th>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>SCHOOL ID</th>
+                            <th>COURSE</th>
+                            <th>MEMBERSHIP</th>
+                            <th>STATUS</th>
+                            <th>JOIN DATE</th>
+                            <th>EXPIRY DATE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="membersTableBody">
+                        <!-- Members will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    <span id="paginationInfo">No members found</span>
+                </div>
+                <div class="pagination">
+                    <button class="pagination-btn" id="prevBtn" onclick="changePage(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="pagination-numbers" id="paginationNumbers">
+                        <!-- Page numbers will be generated here -->
+                    </div>
+                    <button class="pagination-btn" id="nextBtn" onclick="changePage(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Details Modal -->
+    <div class="modal fade" id="memberDetailsModal" tabindex="-1" aria-labelledby="memberDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="memberDetailsModalLabel">
+                        <i class="fas fa-user-circle me-2"></i>
+                        Member Details
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- Member Photo and Basic Info -->
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="member-photo-large mb-3" id="modalMemberPhoto">
+                                <!-- Photo will be set by JavaScript -->
+                            </div>
+                            <h4 id="modalMemberName" class="mb-2">Member Name</h4>
+                            <span id="modalMemberStatusBadge" class="badge bg-success mb-2">ACTIVE</span>
+                            <br>
+                            <span id="modalMemberMembershipBadge" class="badge bg-primary">PREMIUM</span>
+                        </div>
+                        
+                        <!-- Member Details -->
+                        <div class="col-md-8">
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Member ID</label>
+                                    <p id="modalMemberId" class="mb-0">M001</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Email</label>
+                                    <p id="modalMemberEmail" class="mb-0">member@addu.edu.ph</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">School ID</label>
+                                    <p id="modalMemberSchoolId" class="mb-0">2021-0001</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Course</label>
+                                    <p id="modalMemberCourse" class="mb-0">BS Computer Science</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Gender</label>
+                                    <p id="modalMemberGender" class="mb-0">Male</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Membership Type</label>
+                                    <p id="modalMemberMembership" class="mb-0">Premium</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Join Date</label>
+                                    <p id="modalMemberJoinDate" class="mb-0">Jan 15, 2024</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Expiry Date</label>
+                                    <p id="modalMemberExpiryDate" class="mb-0">Dec 15, 2024</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Emergency Contact Section -->
+                            <hr class="my-4">
+                            <h6 class="fw-bold text-muted mb-3">
+                                <i class="fas fa-phone me-2"></i>
+                                Emergency Contact
+                            </h6>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Contact Name</label>
+                                    <p id="modalMemberEmergencyContact" class="mb-0">Emergency Contact</p>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label class="form-label fw-bold text-muted">Relationship</label>
+                                    <p id="modalMemberEmergencyRelationship" class="mb-0">Parent</p>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label class="form-label fw-bold text-muted">Phone Number</label>
+                                    <p id="modalMemberEmergencyPhone" class="mb-0">+63 912 345 6789</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Close
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="editMemberFromModal()">
+                        <i class="fas fa-edit me-2"></i>
+                        Edit Member
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Member Modal -->
+    <div class="modal fade" id="registerMemberModal" tabindex="-1" aria-labelledby="registerMemberModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerMemberModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Register New Member
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="email" class="form-label">School Email *</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="student@addu.edu.ph" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="schoolId" class="form-label">School ID Number *</label>
+                                    <input type="text" class="form-control" id="schoolId" name="schoolId" placeholder="2021-0001" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="course" class="form-label">Course *</label>
+                                    <input type="text" class="form-control" id="course" name="course" placeholder="BS Computer Science" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="gender" class="form-label">Gender *</label>
+                                    <select class="form-control" id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="membership" class="form-label">Membership Plan *</label>
+                                    <select class="form-control" id="membership" name="membership" required>
+                                        <option value="">Select Membership Plan</option>
+                                        <option value="1-month">1 Month - ₱1,000</option>
+                                        <option value="3-months">3 Months - ₱2,500</option>
+                                        <option value="6-months">6 Months - ₱4,800</option>
+                                        <option value="1-year">1 Year - ₱10,000</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        <h6 class="fw-bold text-muted mb-3">
+                            <i class="fas fa-phone me-2"></i>
+                            Emergency Contact Information
+                        </h6>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="emergencyContact" class="form-label">Emergency Contact Name *</label>
+                                    <input type="text" class="form-control" id="emergencyContact" name="emergencyContact" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="emergencyRelationship" class="form-label">Relationship *</label>
+                                    <select class="form-control" id="emergencyRelationship" name="emergencyRelationship" required>
+                                        <option value="">Select Relationship</option>
+                                        <option value="Parent">Parent</option>
+                                        <option value="Guardian">Guardian</option>
+                                        <option value="Spouse">Spouse</option>
+                                        <option value="Sibling">Sibling</option>
+                                        <option value="Friend">Friend</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="emergencyPhone" class="form-label">Emergency Contact Phone *</label>
+                                    <input type="tel" class="form-control" id="emergencyPhone" name="emergencyPhone" placeholder="+63 912 345 6789" required>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="registerMember()">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Register Member
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Renew Member Modal -->
+    <div class="modal fade" id="renewMemberModal" tabindex="-1" aria-labelledby="renewMemberModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="renewMemberModalLabel">
+                        <i class="fas fa-sync-alt me-2"></i>
+                        Renew Member
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="member-photo-large mb-3" id="renewMemberPhoto">MS</div>
+                            <h4 id="renewMemberName">Maria Santos</h4>
+                            <p class="text-muted" id="renewMemberId">Member ID: #M003</p>
+                            <span class="badge bg-danger">EXPIRED</span>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Membership Expired!</strong> This member's subscription has expired and needs to be renewed.
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label fw-bold text-muted">Current Membership</label>
+                                    <p id="renewCurrentMembership" class="mb-0">6 Months - ₱4,800</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label fw-bold text-muted">Expired On</label>
+                                    <p id="renewExpiredDate" class="mb-0 text-danger">June 10, 2024</p>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-3">
+                            
+                            <form id="renewForm">
+                                <div class="form-group mb-4">
+                                    <label for="newMembership" class="form-label fw-bold">Select New Membership Plan *</label>
+                                    <select class="form-control" id="newMembership" name="newMembership" required>
+                                        <option value="">Choose membership plan</option>
+                                        <option value="1-month">1 Month - ₱1,000</option>
+                                        <option value="3-months">3 Months - ₱2,500</option>
+                                        <option value="6-months">6 Months - ₱4,800</option>
+                                        <option value="1-year">1 Year - ₱10,000</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Renewal Details:</strong>
+                                    <ul class="mb-0 mt-2">
+                                        <li>New membership will start from today</li>
+                                        <li>Expiry date will be calculated based on selected plan</li>
+                                        <li>Member status will be updated to "Active"</li>
+                                    </ul>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-warning" onclick="processRenewal()">
+                        <i class="fas fa-sync-alt me-2"></i>
+                        Renew Membership
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Success
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="text-success mb-3" id="successModalTitle">Operation Successful</h4>
+                    <p class="text-muted mb-0" id="successModalMessage">The operation has been completed successfully.</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                        <i class="fas fa-check me-2"></i>
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Error
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="fas fa-exclamation-circle text-danger" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="text-danger mb-3" id="errorModalTitle">Error</h4>
+                    <p class="text-muted mb-0" id="errorModalMessage">An error occurred. Please try again.</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Information
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="fas fa-info-circle text-info" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="text-info mb-3" id="infoModalTitle">Information</h4>
+                    <p class="text-muted mb-0" id="infoModalMessage">Please note the following information.</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-info" data-bs-dismiss="modal">
+                        <i class="fas fa-check me-2"></i>
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">
+                        <i class="fas fa-question-circle me-2"></i>
+                        Confirmation
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-3">
+                        <i class="fas fa-question-circle text-warning" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="text-warning mb-3">Confirm Action</h4>
+                    <p class="text-muted mb-0" id="confirmModalMessage">Are you sure you want to proceed?</p>
+                </div>
+                <div class="modal-footer justify-content-center border-0 pb-4">
+                    <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-warning" id="confirmModalYes">
+                        <i class="fas fa-check me-2"></i>
+                        Yes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Show success modal
+        function showSuccessModal(title, message) {
+            document.getElementById('successModalTitle').textContent = title;
+            document.getElementById('successModalMessage').textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById('successModal'));
+            modal.show();
+        }
+
+        // Show error modal
+        function showErrorModal(title, message) {
+            document.getElementById('errorModalTitle').textContent = title;
+            document.getElementById('errorModalMessage').textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById('errorModal'));
+            modal.show();
+        }
+
+        // Show info modal
+        function showInfoModal(title, message) {
+            document.getElementById('infoModalTitle').textContent = title;
+            document.getElementById('infoModalMessage').textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById('infoModal'));
+            modal.show();
+        }
+
+        // Show confirmation modal
+        function showConfirmModal(message, onConfirm) {
+            document.getElementById('confirmModalMessage').textContent = message;
+            const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+            
+            // Remove any existing event listeners
+            const confirmBtn = document.getElementById('confirmModalYes');
+            const newConfirmBtn = confirmBtn.cloneNode(true);
+            confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+            
+            // Add new event listener
+            newConfirmBtn.addEventListener('click', function() {
+                modal.hide();
+                if (onConfirm) onConfirm();
+            });
+            
+            modal.show();
+        }
+
+        // Check if user is logged in
+        function checkAuth() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const user = JSON.parse(loggedInUser);
+            document.getElementById('staffName').textContent = user.name || user.id;
+            document.getElementById('staffRole').textContent = user.role;
+        }
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+            document.getElementById('currentTime').textContent = timeString;
+        }
+
+        // Logout function
+        function logout() {
+            showConfirmModal('Are you sure you want to logout?', function() {
+                localStorage.removeItem('loggedInUser');
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        });
+
+        // Pagination variables
+        let currentPage = 1;
+        let itemsPerPage = 7; // Adjust based on screen size
+        let filteredMembers = [];
+
+        // Members data - starts empty, will be populated when users register
+        let members = [];
+
+        // Load members from localStorage
+        function loadMembersFromStorage() {
+            const savedMembers = localStorage.getItem('gymMembers');
+            if (savedMembers) {
+                members = JSON.parse(savedMembers);
+                console.log('Loaded members from storage:', members.length);
+                console.log('Members data:', members);
+            } else {
+                members = [];
+                console.log('No saved members found, starting with empty array');
+            }
+            
+            // Always add a sample expired member for testing
+            const expiredSample = {
+                id: 'M003',
+                firstName: 'Maria',
+                lastName: 'Santos',
+                email: 'maria.santos@addu.edu.ph',
+                schoolId: '2021-005678',
+                course: 'Business Administration',
+                membership: '6-months',
+                status: 'expired',
+                joinDate: '2023-06-10',
+                expiryDate: '2024-06-10', // Expired date
+                gender: 'Female',
+                emergencyContact: 'Pedro Santos',
+                emergencyRelationship: 'Father',
+                emergencyPhone: '09876543210'
+            };
+            
+            // Check if expired sample already exists
+            const existingExpired = members.find(m => m.id === 'M003');
+            if (!existingExpired) {
+                members.unshift(expiredSample); // Add to beginning of array
+                console.log('Added sample expired member:', expiredSample.firstName, expiredSample.lastName);
+                // Save updated members to localStorage
+                saveMembersToStorage();
+            }
+        }
+
+        // Save members to localStorage
+        function saveMembersToStorage() {
+            localStorage.setItem('gymMembers', JSON.stringify(members));
+            console.log('Saved members to storage:', members.length);
+        }
+
+        // Load members table with pagination
+        function loadMembersTable() {
+            const tbody = document.getElementById('membersTableBody');
+            tbody.innerHTML = '';
+
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const currentPageMembers = filteredMembers.slice(startIndex, endIndex);
+
+            if (currentPageMembers.length === 0) {
+                // Show "No members found" message
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="10" class="text-center py-4">
+                        <div class="text-muted">
+                            <i class="fas fa-users fa-2x mb-3"></i>
+                            <p class="mb-0">No members found</p>
+                            <small>Click "Register New Member" to add your first member</small>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            } else {
+                currentPageMembers.forEach(member => {
+                    const row = document.createElement('tr');
+                    const initials = `${member.firstName.charAt(0)}${member.lastName.charAt(0)}`;
+                    const today = new Date();
+                    const expiryDate = new Date(member.expiryDate);
+                    const isExpired = expiryDate < today;
+                    const status = isExpired ? 'expired' : member.status;
+                    
+                    row.innerHTML = `
+                        <td>
+                            <div class="member-photo">${initials}</div>
+                        </td>
+                        <td>${member.firstName} ${member.lastName}</td>
+                        <td>${member.email}</td>
+                        <td>${member.schoolId}</td>
+                        <td>${member.course}</td>
+                        <td><span class="membership-badge">${member.membership.charAt(0).toUpperCase() + member.membership.slice(1)}</span></td>
+                        <td><span class="status-badge status-${status}">${status}</span></td>
+                        <td>${formatDate(member.joinDate)}</td>
+                        <td>${formatDate(member.expiryDate)}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" onclick="viewMember('${member.id}')" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-edit" onclick="editMember('${member.id}')" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-action btn-delete" onclick="deleteMember('${member.id}')" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+
+            // Update pagination
+            updatePagination();
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // View member details
+        function viewMember(memberId) {
+            console.log('viewMember called with ID:', memberId);
+            const member = members.find(m => m.id === memberId);
+            console.log('Found member:', member);
+            
+            if (member) {
+                try {
+                    // Check if modal elements exist before trying to set them
+                    const modalElement = document.getElementById('memberDetailsModal');
+                    if (!modalElement) {
+                        console.error('Modal element not found');
+                        showErrorModal('Modal Error', 'Modal not found. Please refresh the page.');
+                        return;
+                    }
+
+                    // Set member photo
+                    const initials = `${member.firstName.charAt(0)}${member.lastName.charAt(0)}`;
+                    const photoElement = document.getElementById('modalMemberPhoto');
+                    if (photoElement) {
+                        photoElement.textContent = initials;
+                    }
+                    
+                    // Populate modal with member data - check each element exists
+                    const elements = {
+                        'modalMemberId': member.id,
+                        'modalMemberName': `${member.firstName} ${member.lastName}`,
+                        'modalMemberEmail': member.email,
+                        'modalMemberSchoolId': member.schoolId,
+                        'modalMemberCourse': member.course,
+                        'modalMemberGender': member.gender || 'Not specified',
+                        'modalMemberMembership': member.membership.charAt(0).toUpperCase() + member.membership.slice(1),
+                        'modalMemberStatus': member.status,
+                        'modalMemberJoinDate': formatDate(member.joinDate),
+                        'modalMemberExpiryDate': formatDate(member.expiryDate),
+                        'modalMemberEmergencyContact': member.emergencyContact,
+                        'modalMemberEmergencyRelationship': member.emergencyRelationship,
+                        'modalMemberEmergencyPhone': member.emergencyPhone
+                    };
+
+                    // Set text content for each element
+                    for (const [elementId, value] of Object.entries(elements)) {
+                        const element = document.getElementById(elementId);
+                        if (element) {
+                            element.textContent = value;
+                        } else {
+                            console.warn(`Element ${elementId} not found`);
+                        }
+                    }
+                    
+                    // Set status badge color
+                    const statusBadge = document.getElementById('modalMemberStatusBadge');
+                    if (statusBadge) {
+                        statusBadge.textContent = member.status.toUpperCase();
+                        statusBadge.className = `badge ${member.status === 'active' ? 'bg-success' : 'bg-danger'}`;
+                    }
+                    
+                    // Set membership badge color
+                    const membershipBadge = document.getElementById('modalMemberMembershipBadge');
+                    if (membershipBadge) {
+                        membershipBadge.textContent = member.membership.charAt(0).toUpperCase() + member.membership.slice(1);
+                        membershipBadge.className = `badge ${member.membership === 'vip' ? 'bg-warning' : member.membership === 'premium' ? 'bg-primary' : 'bg-secondary'}`;
+                    }
+                    
+                    // Store current member ID for edit function
+                    modalElement.setAttribute('data-member-id', memberId);
+                    
+                    console.log('About to show modal');
+                    
+                    // Show modal using Bootstrap
+                    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                        const memberModal = new bootstrap.Modal(modalElement);
+                        memberModal.show();
+                        console.log('Modal shown with Bootstrap 5');
+                    } else {
+                        console.error('Bootstrap not available, showing fallback modal');
+                        showFallbackModal(member);
+                    }
+                } catch (error) {
+                    console.error('Error in viewMember:', error);
+                    showErrorModal('Error Loading Details', 'Error loading member details: ' + error.message);
+                }
+            } else {
+                console.log('Member not found');
+                showErrorModal('Member Not Found', 'Member not found');
+            }
+        }
+
+        // Fallback modal function
+        function showFallbackModal(member) {
+            const details = `
+Member Details:
+
+ID: ${member.id}
+Name: ${member.firstName} ${member.lastName}
+Email: ${member.email}
+School ID: ${member.schoolId}
+Course: ${member.course}
+Gender: ${member.gender || 'Not specified'}
+Membership: ${member.membership.charAt(0).toUpperCase() + member.membership.slice(1)}
+Status: ${member.status}
+Join Date: ${formatDate(member.joinDate)}
+Expiry Date: ${formatDate(member.expiryDate)}
+
+Emergency Contact:
+Name: ${member.emergencyContact}
+Relationship: ${member.emergencyRelationship}
+Phone: ${member.emergencyPhone}
+            `;
+            showInfoModal('Member Details', details);
+        }
+
+        // Edit member from modal
+        function editMemberFromModal() {
+            const memberId = document.getElementById('memberDetailsModal').getAttribute('data-member-id');
+            if (memberId) {
+                // Close modal first
+                const memberModal = bootstrap.Modal.getInstance(document.getElementById('memberDetailsModal'));
+                memberModal.hide();
+                
+                // Call edit function
+                editMember(memberId);
+            }
+        }
+
+        // Edit member
+        function editMember(memberId) {
+            showInfoModal('Coming Soon', 'Edit functionality will be implemented in the next version.');
+        }
+
+        // Delete member
+        function deleteMember(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (member) {
+                showConfirmModal(`Are you sure you want to delete member ${member.firstName} ${member.lastName}?`, function() {
+                members = members.filter(m => m.id !== memberId);
+                
+                // Save to localStorage
+                saveMembersToStorage();
+                
+                // Update filtered members
+                filteredMembers = [...members];
+                
+                // Reset to first page and reload table
+                currentPage = 1;
+                loadMembersTable();
+                
+                showSuccessModal('Member Deleted', `Member ${member.firstName} ${member.lastName} has been deleted.`);
+                });
+            }
+        }
+
+        // Show register modal
+        function showRegisterModal() {
+            // Clear form
+            document.getElementById('registerForm').reset();
+            
+            // Show modal
+            const registerModal = new bootstrap.Modal(document.getElementById('registerMemberModal'));
+            registerModal.show();
+        }
+
+        // Register new member
+        function registerMember() {
+            // Get form data
+            const form = document.getElementById('registerForm');
+            const formData = new FormData(form);
+            
+            // Validate required fields
+            const firstName = formData.get('firstName').trim();
+            const lastName = formData.get('lastName').trim();
+            const email = formData.get('email').trim();
+            const schoolId = formData.get('schoolId').trim();
+            const course = formData.get('course').trim();
+            const membership = formData.get('membership');
+            const gender = formData.get('gender');
+            const emergencyContact = formData.get('emergencyContact').trim();
+            const emergencyRelationship = formData.get('emergencyRelationship').trim();
+            const emergencyPhone = formData.get('emergencyPhone').trim();
+            
+            // Validation
+            if (!firstName || !lastName || !email || !schoolId || !course || !membership || !gender || !emergencyContact || !emergencyRelationship || !emergencyPhone) {
+                showErrorModal('Missing Information', 'Please fill in all required fields.');
+                return;
+            }
+            
+            // Check if email already exists
+            console.log('Checking email:', email);
+            console.log('Current members:', members);
+            console.log('Members count:', members.length);
+            
+            const emailExists = members.some(m => m.email.toLowerCase() === email.toLowerCase());
+            console.log('Email exists?', emailExists);
+            
+            if (emailExists) {
+                showErrorModal('Email Already Exists', 'A member with this email already exists.');
+                return;
+            }
+            
+            // Check if school ID already exists
+            const schoolIdExists = members.some(m => m.schoolId === schoolId);
+            console.log('School ID exists?', schoolIdExists);
+            
+            if (schoolIdExists) {
+                showErrorModal('School ID Already Exists', 'A member with this School ID already exists.');
+                return;
+            }
+            
+            // Generate new member ID
+            const newId = 'M' + String(members.length + 1).padStart(3, '0');
+            
+            // Calculate expiry date based on membership duration
+            const joinDate = new Date();
+            const expiryDate = new Date();
+            
+            // Set expiry based on membership plan
+            switch(membership) {
+                case '1-month':
+                    expiryDate.setMonth(expiryDate.getMonth() + 1);
+                    break;
+                case '3-months':
+                    expiryDate.setMonth(expiryDate.getMonth() + 3);
+                    break;
+                case '6-months':
+                    expiryDate.setMonth(expiryDate.getMonth() + 6);
+                    break;
+                case '1-year':
+                    expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+                    break;
+                default:
+                    expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+            }
+            
+            // Create new member object
+            const newMember = {
+                id: newId,
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                schoolId: schoolId,
+                course: course,
+                membership: membership,
+                status: 'active',
+                joinDate: joinDate.toISOString().split('T')[0],
+                expiryDate: expiryDate.toISOString().split('T')[0],
+                gender: gender,
+                emergencyContact: emergencyContact,
+                emergencyRelationship: emergencyRelationship,
+                emergencyPhone: emergencyPhone
+            };
+            
+            // Add to members array
+            members.push(newMember);
+            
+            // Save to localStorage
+            saveMembersToStorage();
+            
+            // Update filtered members
+            filteredMembers = [...members];
+            
+            // Reset to first page and reload table
+            currentPage = 1;
+            loadMembersTable();
+            
+            // Close modal
+            const registerModal = bootstrap.Modal.getInstance(document.getElementById('registerMemberModal'));
+            registerModal.hide();
+            
+            // Show success message
+            showSuccessModal('Member Registered Successfully', `Member ${firstName} ${lastName} has been successfully registered with ID: ${newId}`);
+        }
+
+
+
+        // Store current member for renewal
+        let currentMemberForRenewal = null;
+
+        // Helper function to format membership plan
+        function formatMembershipPlan(plan) {
+            const planNames = {
+                '1-month': '1 Month - ₱1,000',
+                '3-months': '3 Months - ₱2,500',
+                '6-months': '6 Months - ₱4,800',
+                '1-year': '1 Year - ₱10,000'
+            };
+            return planNames[plan] || plan;
+        }
+
+        // Helper function to format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Show renew modal
+        function showRenewModal() {
+            // Find expired members
+            const expiredMembers = members.filter(member => {
+                const today = new Date();
+                const expiryDate = new Date(member.expiryDate);
+                return expiryDate < today || member.status === 'expired';
+            });
+
+            if (expiredMembers.length === 0) {
+                showInfoModal('No Expired Members', 'No expired members found. All members have active memberships.');
+                return;
+            }
+
+            // For now, show the first expired member (Maria Santos)
+            const expiredMember = expiredMembers[0];
+            currentMemberForRenewal = expiredMember;
+
+            // Populate modal with member data
+            const initials = `${expiredMember.firstName.charAt(0)}${expiredMember.lastName.charAt(0)}`;
+            
+            document.getElementById('renewMemberPhoto').textContent = initials;
+            document.getElementById('renewMemberName').textContent = `${expiredMember.firstName} ${expiredMember.lastName}`;
+            document.getElementById('renewMemberId').textContent = `Member ID: #${expiredMember.id}`;
+            document.getElementById('renewCurrentMembership').textContent = formatMembershipPlan(expiredMember.membership);
+            document.getElementById('renewExpiredDate').textContent = formatDate(expiredMember.expiryDate);
+
+            // Clear form
+            document.getElementById('renewForm').reset();
+
+            // Show modal
+            const renewModal = new bootstrap.Modal(document.getElementById('renewMemberModal'));
+            renewModal.show();
+        }
+
+        // Process membership renewal
+        function processRenewal() {
+            if (!currentMemberForRenewal) return;
+
+            const newMembership = document.getElementById('newMembership').value;
+            
+            if (!newMembership) {
+                showErrorModal('Missing Selection', 'Please select a membership plan.');
+                return;
+            }
+
+            const member = currentMemberForRenewal;
+            const today = new Date();
+            
+            // Calculate new expiry date based on selected plan
+            const newExpiryDate = new Date();
+            switch(newMembership) {
+                case '1-month':
+                    newExpiryDate.setMonth(newExpiryDate.getMonth() + 1);
+                    break;
+                case '3-months':
+                    newExpiryDate.setMonth(newExpiryDate.getMonth() + 3);
+                    break;
+                case '6-months':
+                    newExpiryDate.setMonth(newExpiryDate.getMonth() + 6);
+                    break;
+                case '1-year':
+                    newExpiryDate.setFullYear(newExpiryDate.getFullYear() + 1);
+                    break;
+            }
+
+            // Update member data
+            member.membership = newMembership;
+            member.status = 'active';
+            member.joinDate = today.toISOString().split('T')[0]; // Update join date to today
+            member.expiryDate = newExpiryDate.toISOString().split('T')[0];
+
+            // Save to localStorage
+            saveMembersToStorage();
+
+            // Update filtered members
+            filteredMembers = [...members];
+
+            // Reset to first page and reload table
+            currentPage = 1;
+            loadMembersTable();
+
+            // Close modal
+            const renewModal = bootstrap.Modal.getInstance(document.getElementById('renewMemberModal'));
+            renewModal.hide();
+
+            // Clear current member
+            currentMemberForRenewal = null;
+
+            // Show success message
+            showSuccessModal('Membership Renewed Successfully', `${member.firstName} ${member.lastName} now has ${formatMembershipPlan(newMembership)} membership.\nNew expiry date: ${formatDate(member.expiryDate)}`);
+        }
+
+        // Tab filtering functionality
+        function filterByTab(tabType) {
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab${tabType.charAt(0).toUpperCase() + tabType.slice(1)}`).classList.add('active');
+            
+            // Filter and display members
+            filterMembers();
+        }
+
+        // Search and filter functionality
+        function filterMembers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const activeTab = document.querySelector('.tab-btn.active').id;
+            let tabFilter = 'all';
+            
+            if (activeTab === 'tabActive') tabFilter = 'active';
+            else if (activeTab === 'tabExpired') tabFilter = 'expired';
+            else if (activeTab === 'tabAll') tabFilter = 'all';
+
+            filteredMembers = members.filter(member => {
+                const matchesSearch = !searchTerm || 
+                    member.firstName.toLowerCase().includes(searchTerm) ||
+                    member.lastName.toLowerCase().includes(searchTerm) ||
+                    member.email.toLowerCase().includes(searchTerm) ||
+                    member.id.toLowerCase().includes(searchTerm) ||
+                    member.schoolId.toLowerCase().includes(searchTerm) ||
+                    member.course.toLowerCase().includes(searchTerm) ||
+                    member.emergencyPhone.toLowerCase().includes(searchTerm);
+                
+                // For "All Members" tab, show everyone who matches search
+                if (tabFilter === 'all') {
+                    return matchesSearch;
+                }
+                
+                // For specific tabs, check expiry status
+                const today = new Date();
+                const expiryDate = new Date(member.expiryDate);
+                const isExpired = expiryDate < today;
+                const actualStatus = isExpired ? 'expired' : member.status;
+                
+                let matchesTab = false;
+                if (tabFilter === 'active') {
+                    matchesTab = actualStatus === 'active';
+                } else if (tabFilter === 'expired') {
+                    matchesTab = actualStatus === 'expired';
+                }
+
+                return matchesSearch && matchesTab;
+            });
+
+            // Apply sorting
+            applySorting();
+        }
+
+        // Apply sorting to filtered members
+        function applySorting() {
+            const sortValue = document.getElementById('sortSelect').value;
+            
+            filteredMembers.sort((a, b) => {
+                switch (sortValue) {
+                    case 'name-asc':
+                        return `${a.firstName} ${a.lastName}`.localeCompare(`${b.firstName} ${b.lastName}`);
+                    case 'name-desc':
+                        return `${b.firstName} ${b.lastName}`.localeCompare(`${a.firstName} ${a.lastName}`);
+                    case 'date-newest':
+                        return new Date(b.joinDate) - new Date(a.joinDate);
+                    case 'date-oldest':
+                        return new Date(a.joinDate) - new Date(b.joinDate);
+                    default:
+                        return 0;
+                }
+            });
+
+            // Reset to first page when sorting
+            currentPage = 1;
+            
+            // Reload table with pagination
+            loadMembersTable();
+        }
+
+        // Update pagination controls
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredMembers.length / itemsPerPage);
+            const startItem = (currentPage - 1) * itemsPerPage + 1;
+            const endItem = Math.min(currentPage * itemsPerPage, filteredMembers.length);
+            
+            // Update pagination info
+            document.getElementById('paginationInfo').textContent = 
+                `Showing ${startItem}-${endItem} of ${filteredMembers.length} members`;
+            
+            // Update prev/next buttons
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages || totalPages === 0;
+            
+            // Generate page numbers
+            const paginationNumbers = document.getElementById('paginationNumbers');
+            paginationNumbers.innerHTML = '';
+            
+            // Show max 5 page numbers
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            
+            // Adjust start page if we're near the end
+            if (endPage - startPage < 4) {
+                startPage = Math.max(1, endPage - 4);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-number ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => goToPage(i);
+                paginationNumbers.appendChild(pageBtn);
+            }
+        }
+
+        // Go to specific page
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredMembers.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                loadMembersTable();
+            }
+        }
+
+        // Change page (prev/next)
+        function changePage(direction) {
+            const totalPages = Math.ceil(filteredMembers.length / itemsPerPage);
+            const newPage = currentPage + direction;
+            
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                loadMembersTable();
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            updateTime();
+            
+            // Load members from localStorage
+            loadMembersFromStorage();
+            
+            // Initialize filtered members with all members
+            filteredMembers = [...members];
+            
+            // Load the members table
+            loadMembersTable();
+            
+            // Add event listener for search
+            document.getElementById('searchInput').addEventListener('input', filterMembers);
+            
+            // Update time every minute
+            setInterval(updateTime, 60000);
+            
+            // Check if we need to open renew modal for a specific member
+            const memberToRenew = localStorage.getItem('memberToRenew');
+            if (memberToRenew) {
+                // Clear the stored member ID
+                localStorage.removeItem('memberToRenew');
+                
+                // Find the member and open renew modal
+                const member = members.find(m => m.id === memberToRenew);
+                if (member) {
+                    // Set the member for renewal
+                    currentMemberForRenewal = member;
+                    
+                    // Populate modal with member data
+                    const initials = `${member.firstName.charAt(0)}${member.lastName.charAt(0)}`;
+                    
+                    document.getElementById('renewMemberPhoto').textContent = initials;
+                    document.getElementById('renewMemberName').textContent = `${member.firstName} ${member.lastName}`;
+                    document.getElementById('renewMemberId').textContent = `Member ID: #${member.id}`;
+                    document.getElementById('renewCurrentMembership').textContent = formatMembershipPlan(member.membership);
+                    document.getElementById('renewExpiredDate').textContent = formatDate(member.expiryDate);
+
+                    // Clear form
+                    document.getElementById('renewForm').reset();
+
+                    // Show modal after a short delay to ensure page is fully loaded
+                    setTimeout(() => {
+                        const renewModal = new bootstrap.Modal(document.getElementById('renewMemberModal'));
+                        renewModal.show();
+                    }, 500);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+
